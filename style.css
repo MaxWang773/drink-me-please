@@ -1,0 +1,666 @@
+/* CSS 变量定义 */
+:root {
+    /* 主题色 */
+    --primary-color: #6c5ce7;
+    --secondary-color: #a29bfe;
+    
+    /* 稀有度颜色 */
+    --gold-color: #ffd700;
+    --gold-gradient: linear-gradient(135deg, #ffd700, #ffed4e, #ffd700);
+    --gold-glow: 0 0 20px #ffd700, 0 0 40px #ffed4e;
+    
+    --purple-color: #9b59b6;
+    --purple-gradient: linear-gradient(135deg, #9b59b6, #d8b4fe, #9b59b6);
+    --purple-glow: 0 0 20px #9b59b6, 0 0 40px #d8b4fe;
+    
+    --blue-color: #3498db;
+    --blue-gradient: linear-gradient(135deg, #3498db, #74b9ff, #3498db);
+    --blue-glow: 0 0 20px #3498db, 0 0 40px #74b9ff;
+    
+    /* 背景色 */
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    
+    /* 字体 */
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    /* 动画时长 */
+    --animation-duration: 1s;
+}
+
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 标题样式 */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, var(--gold-color), var(--purple-color), var(--blue-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+.description {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+/* 主要内容区域 */
+main {
+    display: grid;
+    gap: 30px;
+}
+
+/* 自定义品牌区域 */
+.custom-section {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.custom-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-size: 1.8rem;
+}
+
+.custom-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #555;
+    font-size: 1rem;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(108, 92, 231, 0.3);
+    transform: translateY(-2px);
+}
+
+/* 概率说明区域 */
+.probability-section {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+.probability-section h3 {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.probability-info {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.probability-info span {
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.probability-info span:hover {
+    transform: scale(1.05);
+}
+
+.probability-info .gold {
+    background: rgba(255, 215, 0, 0.2);
+    color: var(--gold-color);
+    box-shadow: var(--gold-glow);
+}
+
+.probability-info .purple {
+    background: rgba(155, 89, 182, 0.2);
+    color: var(--purple-color);
+    box-shadow: var(--purple-glow);
+}
+
+.probability-info .blue {
+    background: rgba(52, 152, 219, 0.2);
+    color: var(--blue-color);
+    box-shadow: var(--blue-glow);
+}
+
+/* 卡片区域 */
+.card-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    padding: 30px;
+}
+
+.card-container {
+    position: relative;
+    width: 300px;
+    height: 400px;
+}
+
+.card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 1s ease;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.card-front {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: 3px solid #fff;
+    animation: cardFloat 3s ease-in-out infinite;
+}
+
+.card-front h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.card-front p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    background: white;
+    border: 3px solid;
+}
+
+/* 不同稀有度卡片样式 */
+.card-back.gold {
+    background: var(--gold-gradient);
+    border-color: var(--gold-color);
+    box-shadow: var(--gold-glow), 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: goldShine 2s ease-in-out infinite alternate;
+}
+
+.card-back.purple {
+    background: var(--purple-gradient);
+    border-color: var(--purple-color);
+    box-shadow: var(--purple-glow), 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: purpleShine 2s ease-in-out infinite alternate;
+}
+
+.card-back.blue {
+    background: var(--blue-gradient);
+    border-color: var(--blue-color);
+    box-shadow: var(--blue-glow), 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: blueShine 2s ease-in-out infinite alternate;
+}
+
+.card-content {
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.card-content h3 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    font-weight: bold;
+    animation: resultPop 0.5s ease-out;
+}
+
+.card-content p {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    opacity: 0.95;
+}
+
+.rarity {
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 10px 25px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* 按钮区域 */
+.button-section {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24, #ff6b6b);
+    color: white;
+    border: 3px solid #ff6b6b;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(255, 107, 107, 0.4);
+    animation: buttonPulse 0.5s ease-in-out;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #48dbfb, #0abde3, #48dbfb);
+    color: white;
+    border: 3px solid #48dbfb;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(72, 219, 251, 0.4);
+    animation: buttonPulse 0.5s ease-in-out;
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* 历史记录区域 */
+.history-section {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.history-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-size: 1.8rem;
+}
+
+.history-list {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.history-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.history-list::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+.no-history {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    padding: 40px 20px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border-left: 5px solid;
+}
+
+.history-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.history-item.gold {
+    border-left-color: var(--gold-color);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.history-item.purple {
+    border-left-color: var(--purple-color);
+    background: rgba(155, 89, 182, 0.1);
+}
+
+.history-item.blue {
+    border-left-color: var(--blue-color);
+    background: rgba(52, 152, 219, 0.1);
+}
+
+.history-info {
+    flex: 1;
+}
+
+.history-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.history-type {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.history-rarity {
+    font-weight: bold;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.history-rarity.gold {
+    background: var(--gold-gradient);
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.history-rarity.purple {
+    background: var(--purple-gradient);
+    color: white;
+    box-shadow: 0 0 10px rgba(155, 89, 182, 0.5);
+}
+
+.history-rarity.blue {
+    background: var(--blue-gradient);
+    color: white;
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+}
+
+/* 动画定义 */
+@keyframes titleGlow {
+    from {
+        filter: drop-shadow(0 0 10px rgba(108, 92, 231, 0.5));
+    }
+    to {
+        filter: drop-shadow(0 0 20px rgba(108, 92, 231, 0.8));
+    }
+}
+
+@keyframes cardFloat {
+    from {
+        transform: translateY(0px);
+    }
+    to {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes goldShine {
+    from {
+        box-shadow: var(--gold-glow), 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+    to {
+        box-shadow: 0 0 30px #ffd700, 0 0 60px #ffed4e, 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+}
+
+@keyframes purpleShine {
+    from {
+        box-shadow: var(--purple-glow), 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+    to {
+        box-shadow: 0 0 30px #9b59b6, 0 0 60px #d8b4fe, 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+}
+
+@keyframes blueShine {
+    from {
+        box-shadow: var(--blue-glow), 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+    to {
+        box-shadow: 0 0 30px #3498db, 0 0 60px #74b9ff, 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+}
+
+@keyframes resultPop {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes buttonPulse {
+    0%, 100% {
+        transform: translateY(-3px);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .title {
+        font-size: 2.2rem;
+    }
+    
+    .custom-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 1.8rem;
+    }
+    
+    .description {
+        font-size: 1rem;
+    }
+    
+    .custom-section h2,
+    .history-section h2 {
+        font-size: 1.5rem;
+    }
+    
+    .card-container {
+        width: 250px;
+        height: 350px;
+    }
+    
+    .card-content h3 {
+        font-size: 1.8rem;
+    }
+    
+    .card-content p {
+        font-size: 1.1rem;
+    }
+    
+    .button-section {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+        font-size: 1.1rem;
+        padding: 14px 30px;
+    }
+    
+    .history-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .history-rarity {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .title {
+        font-size: 1.5rem;
+    }
+    
+    .card-container {
+        width: 220px;
+        height: 300px;
+    }
+    
+    .card-front h2 {
+        font-size: 1.6rem;
+    }
+    
+    .card-content h3 {
+        font-size: 1.5rem;
+    }
+    
+    .probability-info {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .probability-info span {
+        width: 100%;
+        max-width: 250px;
+    }
+}

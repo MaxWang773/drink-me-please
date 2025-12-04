@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>请我吃什么 - 抽卡模拟器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">🍽️ 请我吃什么抽卡模拟器</h1>
+            <p class="description">点击抽卡，随机决定今天吃什么！</p>
+        </header>
+
+        <main>
+            <!-- 用户指定品牌区域 -->
+            <section class="custom-section">
+                <h2>✨ 指定金色品牌</h2>
+                <div class="custom-form">
+                    <div class="form-group">
+                        <label for="goldBrand">品牌名称：</label>
+                        <input type="text" id="goldBrand" placeholder="例如：蜜雪冰城">
+                    </div>
+                    <div class="form-group">
+                        <label for="brandType">售卖类型：</label>
+                        <select id="brandType">
+                            <option value="">请选择类型</option>
+                            <option value="奶茶类">奶茶类</option>
+                            <option value="快餐类">快餐类</option>
+                            <option value="火锅类">火锅类</option>
+                            <option value="咖啡类">咖啡类</option>
+                            <option value="披萨类">披萨类</option>
+                            <option value="麻辣烫类">麻辣烫类</option>
+                            <option value="烧烤类">烧烤类</option>
+                            <option value="日韩料理类">日韩料理类</option>
+                            <option value="中式快餐类">中式快餐类</option>
+                            <option value="甜品烘焙类">甜品烘焙类</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 概率说明 -->
+            <section class="probability-section">
+                <h3>🎲 概率说明</h3>
+                <div class="probability-info">
+                    <span class="gold">🌟 金色：10%（指定品牌）</span>
+                    <span class="purple">💎 紫色：20%（同类品牌）</span>
+                    <span class="blue">🔷 蓝色：70%（其他品牌）</span>
+                </div>
+            </section>
+
+            <!-- 抽卡区域 -->
+            <section class="card-section">
+                <div class="card-container">
+                    <div class="card" id="card">
+                        <div class="card-front">
+                            <h2>点击抽卡</h2>
+                            <p>让命运决定你的选择</p>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-content">
+                                <h3 id="resultName">品牌名称</h3>
+                                <p id="resultType">售卖类型</p>
+                                <div class="rarity" id="rarity">稀有度</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 操作按钮区域 -->
+            <section class="button-section">
+                <button class="btn btn-primary" id="singleDraw">🎯 单抽</button>
+                <button class="btn btn-secondary" id="reset">🔄 重置</button>
+            </section>
+
+            <!-- 抽取历史记录 -->
+            <section class="history-section">
+                <h2>📜 抽取历史</h2>
+                <div class="history-list" id="historyList">
+                    <p class="no-history">暂无抽取记录</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
